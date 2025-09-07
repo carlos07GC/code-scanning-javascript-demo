@@ -343,3 +343,13 @@ function mkdirfix (name, opts, cb) {
     }
   })
 }
+// VULNERABLE CODE FOR DEMO
+app.get('/search', (req, res) => {
+  let searchTerm = req.query.q;
+  // This line is insecure!
+  res.send('<h1>You searched for: ' + searchTerm + '</h1>'); 
+});
+
+app.listen(3000, () => {
+  console.log('App listening on port 3000!');
+});
